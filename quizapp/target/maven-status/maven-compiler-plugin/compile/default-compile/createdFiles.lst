@@ -1,0 +1,16 @@
+com\example\quizapp\controller\QuestionRestController.class
+com\example\quizapp\service\QuizService.class
+com\example\quizapp\service\EmailService.class
+com\example\quizapp\controller\UserController.class
+com\example\quizapp\config\SecurityConfig.class
+com\example\quizapp\entity\Quiz.class
+com\example\quizapp\controller\QuizRestController.class
+com\example\quizapp\service\QuestionService.class
+com\example\quizapp\entity\Question.class
+com\example\quizapp\repository\QuestionRepository.class
+com\example\quizapp\entity\User.class
+com\example\quizapp\repository\UserRepository.class
+com\example\quizapp\QuizappApplication.class
+com\example\quizapp\repository\QuizRepository.class
+com\example\quizapp\service\CustomUserDetailsService.class
+com\example\quizapp\service\UserService.class

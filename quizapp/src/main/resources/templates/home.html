@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSphere | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen flex flex-col text-white">
+
+    <!-- Navbar -->
+    <nav class="backdrop-blur-lg bg-white/10 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide bg-gradient-to-r from-indigo-400 to-blue-500 bg-clip-text text-transparent">
+                Quizapp
+            </h1>
+            <div class="flex items-center space-x-6">
+                <a th:href="@{/home}" class="text-gray-300 hover:text-white transition">Home</a>
+                <a th:href="@{/profile}" class="text-gray-300 hover:text-white transition">Profile</a>
+                <a th:href="@{/logout}" class="bg-gradient-to-r from-indigo-500 to-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-6 py-12">
+        <header class="mb-12 text-center">
+            <h2 class="text-4xl font-extrabold mb-3">Welcome to <span class="text-indigo-400">Quizapp</span></h2>
+            <p class="text-gray-300 text-lg">Sharpen your knowledge by attempting quizzes crafted to challenge your mind.</p>
+        </header>
+
+        <!-- Quiz Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div th:each="quiz : ${quizzes}" 
+                 class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:-translate-y-2 hover:shadow-xl transition transform duration-300">
+                <h3 th:text="${quiz.quizname}" class="text-xl font-semibold mb-2 text-white">Java Basics</h3>
+                <p th:text="${quiz.description}" class="text-gray-300 text-sm mb-6">A beginner-level Java quiz to test core concepts.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-400" th:text="'Questions: ' + ${quiz.numberOfQuestion}">Questions: 10</span>
+                    <a th:href="@{'/quiz/' + ${quiz.id}}" 
+                       class="bg-gradient-to-r from-indigo-500 to-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition">
+                        Start Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 border-t border-white/10 text-center text-sm text-gray-400">
+        © 2025 Quizappp. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

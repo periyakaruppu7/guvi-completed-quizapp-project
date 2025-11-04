@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Score</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen flex flex-col text-white">
+
+    <!-- Navbar -->
+    <nav class="backdrop-blur-lg bg-white/10 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide bg-gradient-to-r from-indigo-400 to-blue-500 bg-clip-text text-transparent">
+                Quizapp
+            </h1>
+            <div class="flex items-center space-x-6">
+                <a th:href="@{/home}" class="text-gray-300 hover:text-white transition">Home</a>
+                <a th:href="@{/profile}" class="text-gray-300 hover:text-white transition">Profile</a>
+                <a th:href="@{/logout}" 
+                   class="bg-gradient-to-r from-indigo-500 to-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center px-6 py-12">
+        <div class="bg-white/10 backdrop-blur-lg border border-white/10 rounded-2xl shadow-xl p-10 w-full max-w-md text-center">
+
+            <!-- Quiz Title -->
+            <h2 th:text="'Quiz: ' + ${quiz.quizname}" 
+                class="text-3xl font-bold mb-8 text-indigo-400">
+                Quiz Name
+            </h2>
+
+            <!-- Score Box -->
+            <div class="bg-white/10 border border-white/10 rounded-xl p-6 mb-8">
+                <p th:text="'Your Score: ' + ${score} + ' / ' + ${total}" 
+                   class="text-lg font-medium text-gray-200 mb-4">
+                   Your Score: 0 / 0
+                </p>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-blue-600 h-3 rounded-full transition-all duration-700 ease-out" 
+                         th:style="'width: ' + (${score} * 100 / ${total}) + '%'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-center space-x-4">
+                <a th:href="@{/home}" 
+                   class="bg-gradient-to-r from-indigo-500 to-blue-600 text-white px-5 py-2.5 rounded-lg hover:opacity-90 transition font-medium">
+                    Back to Home
+                </a>
+                <a th:href="@{'/quiz/' + ${quiz.id}}" 
+                   class="bg-white/10 border border-white/10 text-gray-200 px-5 py-2.5 rounded-lg hover:bg-white/20 transition font-medium">
+                    Try Again
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 border-t border-white/10 text-center text-sm text-gray-400">
+        © 2025 Quizapp. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

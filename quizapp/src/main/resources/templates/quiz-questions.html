@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${quiz.quizname}">Quiz Questions | Quizapp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen flex flex-col text-white">
+
+    <!-- Navbar -->
+    <nav class="backdrop-blur-lg bg-white/10 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide bg-gradient-to-r from-indigo-400 to-blue-500 bg-clip-text text-transparent">
+                Quizapp
+            </h1>
+            <div class="flex items-center space-x-6">
+                <a th:href="@{/home}" class="text-gray-300 hover:text-white transition">Home</a>
+                <a th:href="@{/profile}" class="text-gray-300 hover:text-white transition">Profile</a>
+                <a th:href="@{/logout}" 
+                   class="bg-gradient-to-r from-indigo-500 to-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl mx-auto w-full px-6 py-12">
+        <header class="mb-10 text-center">
+            <h2 th:text="${quiz.quizname}" class="text-4xl font-extrabold mb-3 text-indigo-400">Quiz Title</h2>
+            <p th:text="${quiz.description}" class="text-gray-300 text-lg">Quiz Description</p>
+        </header>
+
+        <!-- Quiz Form -->
+        <form th:action="@{'/quiz/' + ${quiz.id} + '/submit'}" method="post" class="space-y-8">
+            <div th:each="question : ${questions}"
+                class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition duration-300">
+                
+                <p th:text="${question.content}" class="text-lg font-semibold mb-4 text-white">Question text</p>
+                
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <input type="radio" th:name="${question.id}" th:value="${question.optionA}" required 
+                               class="mr-3 text-indigo-500 focus:ring-indigo-400 accent-indigo-500" />
+                        <span th:text="${question.optionA}" class="text-gray-300">Option A</span>
+                    </li>
+                    <li class="flex items-center">
+                        <input type="radio" th:name="${question.id}" th:value="${question.optionB}" required 
+                               class="mr-3 text-indigo-500 focus:ring-indigo-400 accent-indigo-500" />
+                        <span th:text="${question.optionB}" class="text-gray-300">Option B</span>
+                    </li>
+                    <li class="flex items-center">
+                        <input type="radio" th:name="${question.id}" th:value="${question.optionC}" required 
+                               class="mr-3 text-indigo-500 focus:ring-indigo-400 accent-indigo-500" />
+                        <span th:text="${question.optionC}" class="text-gray-300">Option C</span>
+                    </li>
+                    <li class="flex items-center">
+                        <input type="radio" th:name="${question.id}" th:value="${question.optionD}" required 
+                               class="mr-3 text-indigo-500 focus:ring-indigo-400 accent-indigo-500" />
+                        <span th:text="${question.optionD}" class="text-gray-300">Option D</span>
+                    </li>
+                </ul>
+            </div>
+
+            <button type="submit" 
+                class="w-full bg-gradient-to-r from-indigo-500 to-blue-600 py-3 rounded-lg font-semibold text-lg hover:opacity-90 transition">
+                Submit Quiz
+            </button>
+        </form>
+
+        <div class="text-center mt-10">
+            <a th:href="@{/home}" class="text-indigo-400 hover:text-indigo-300 font-medium transition">
+                ← Back to Home
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 border-t border-white/10 text-center text-sm text-gray-400">
+        © 2025 Quizapp. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
